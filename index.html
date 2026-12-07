@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Aara Books - Billing</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #059669;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Tamil", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    header h1 { margin: 0; font-size: 17px; line-height: 1.2; }
+    header small { font-size: 11px; opacity: 0.85; display: block; }
+    .badge-offline {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+    }
+    .container { padding: 12px; max-width: 600px; margin: auto; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; font-weight: 600; }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-gray { background: #e2e8f0; color: var(--text); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
+    .cart-item {
+      border-bottom: 1px dashed var(--border);
+      padding: 10px 0;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .qty-box { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--primary-light); color: var(--primary); font-weight: bold; font-size: 16px;
+    }
+    .summary-line { display: flex; justify-content: space-between; margin: 6px 0; font-size: 14px; }
+    .grand-total { font-size: 20px; font-weight: 800; color: var(--primary); border-top: 2px solid var(--border); padding-top: 8px; margin-top: 8px; }
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid var(--border);
+      display: flex; z-index: 30; height: 64px;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+    }
+    nav.bottom-nav button {
+      flex: 1; border: none; background: none; color: var(--muted);
+      font-size: 11px; font-weight: 600; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px; font-family: inherit;
+    }
+    nav.bottom-nav button.active { color: var(--primary); background: var(--primary-light); }
+    nav.bottom-nav span.ico { font-size: 19px; }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+      z-index: 50; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal.open { display: flex; }
+    .modal-body {
+      background: #fff; border-radius: 14px; width: 100%; max-width: 440px;
+      max-height: 90vh; overflow-y: auto; padding: 16px;
+    }
+    #reader { width: 100%; border-radius: 10px; overflow: hidden; background: #000; }
+    .search-results {
+      max-height: 190px; overflow-y: auto; border: 1px solid var(--border);
+      border-radius: 8px; margin-top: 6px; background: #fff;
+    }
+    .search-row {
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .search-row:active { background: var(--primary-light); }
+    .qr-box { text-align: center; padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+    #upiQrPreview { display: inline-block; padding: 10px; background: #fff; border-radius: 8px; }
+    .pill { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--primary-light); color: var(--primary); font-weight: 600; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: #fff; padding: 12px; border-radius: 10px; border: 1px solid var(--border); text-align: center; }
+    .stat-box b { font-size: 18px; color: var(--primary); display: block; margin-top: 4px; }
+    .toast {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 20px;
+      font-size: 13px; z-index: 60; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 id="hdrShopName">ஆரா புத்தகங்கள் (Aara Books)</h1>
+    <small id="hdrSub">Offline Billing • Non-GST</small>
+  </div>
+  <span class="badge-offline" id="netStatus">Online</span>
+</header>
+
+<div class="container">
+  <!-- TAB 1: BILLING -->
+  <section id="tab-bill" class="tab-page active">
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <button class="btn btn-primary" style="flex:1.2;" onclick="openScanner('bill')">📷 Barcode Scan</button>
+        <button class="btn btn-outline" style="flex:1;" onclick="openCustomItemModal()">➕ பொதுப் புத்தகம்</button>
+      </div>
+      <input type="text" id="billSearchInput" placeholder="புத்தகப் பெயர் அல்லது ISBN தட்டச்சு செய்க..." oninput="renderBillSearch()" />
+      <div id="billSearchResults" class="search-results" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+      <div class="between" style="margin-bottom:8px;">
+        <strong>பில் பட்டியல் (<span id="cartCount">0</span>)</strong>
+        <button class="btn btn-sm btn-gray" onclick="clearCart()">அழி (Clear)</button>
+      </div>
+      <div id="cartList">
+        <p style="color:var(--muted); text-align:center; font-size:13px;">புத்தகங்களை Scan செய்யவும் அல்லது தேடிச் சேர்க்கவும்</p>
+      </div>
+
+      <div id="billCalcArea" style="display:none; margin-top:10px; border-top:1px solid var(--border); padding-top:10px;">
+        <div class="row">
+          <div style="flex:1;">
+            <label>தள்ளுபடி (Discount)</label>
+            <input type="number" id="discVal" value="0" min="0" oninput="updateTotals()" />
+          </div>
+          <div style="width:90px;">
+            <label>வகை</label>
+            <select id="discType" onchange="updateTotals()">
+              <option value="rs">₹</option>
+              <option value="pct">%</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div style="flex:1;">
+            <label>வாடிக்கையாளர் பெயர் (விருப்பம்)</label>
+            <input type="text" id="custName" placeholder="பெயர்" />
+          </div>
+          <div style="flex:1;">
+            <label>WhatsApp எண் (விருப்பம்)</label>
+            <input type="tel" id="custPhone" placeholder="9876543210" />
+          </div>
+        </div>
+
+        <label>கட்டண முறை (Payment)</label>
+        <select id="payMode" onchange="toggleUpiPreview()">
+          <option value="UPI">UPI (QR Scan)</option>
+          <option value="Cash">ரொக்கம் (Cash)</option>
+        </select>
+
+        <div style="margin-top:12px;">
+          <div class="summary-line"><span>கூட்டுத்தொகை (Subtotal)</span><span id="lblSubtotal">₹0.00</span></div>
+          <div class="summary-line"><span>தள்ளுபடி (Discount)</span><span id="lblDiscount">- ₹0.00</span></div>
+          <div class="summary-line grand-total"><span>மொத்தம் (Total)</span><span id="lblGrandTotal">₹0.00</span></div>
+        </div>
+
+        <div id="upiLiveCard" class="qr-box" style="margin-top:10px;">
+          <div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:6px;">UPI QR Code — <span id="qrAmtText">₹0</span></div>
+          <div id="upiQrPreview"></div>
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="upiIdText"></div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-accent btn-block" onclick="completeAndShareBill()">📄 Save & PDF WhatsApp Share</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BOOKS INVENTORY -->
+  <section id="tab-books" class="tab-page">
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <button class="btn btn-primary btn-block" onclick="openBookModal()">➕ புதிய புத்தகம் சேர்க்க</button>
+      </div>
+      <input type="text" id="invSearch" placeholder="புத்தகம் / ISBN தேடுக..." oninput="renderInventory()" />
+    </div>
+    <div id="invList"></div>
+  </section>
+
+  <!-- TAB 3: BILL HISTORY -->
+  <section id="tab-history" class="tab-page">
+    <div class="stat-grid">
+      <div class="stat-box"><span>இன்றைய விற்பனை</span><b id="statTodaySales">₹0</b></div>
+      <div class="stat-box"><span>இன்றைய பில்கள்</span><b id="statTodayCount">0</b></div>
+    </div>
+    <div class="card">
+      <input type="text" id="histSearch" placeholder="Bill No அல்லது பெயர் தேடுக..." oninput="renderHistory()" />
+    </div>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- TAB 4: SETTINGS -->
+  <section id="tab-settings" class="tab-page">
+    <div class="card">
+      <h3 style="margin-top:0;">கடை விவரங்கள் (Shop Settings)</h3>
+      <label>கடைப் பெயர் (தமிழ் / காட்சிப் பெயர்)</label>
+      <input type="text" id="setShopTa" />
+      <label>Shop Name (English - UPI & PDF)</label>
+      <input type="text" id="setShopEn" />
+      <label>முகவரி (Address)</label>
+      <input type="text" id="setAddress" placeholder="எ.கா: 12, காந்தி சாலை, மதுரை" />
+      <label>போன் எண் (Phone)</label>
+      <input type="tel" id="setPhone" placeholder="எ.கா: 9876543210" />
+      <label>UPI ID (Dynamic QR-க்கு)</label>
+      <input type="text" id="setUpi" />
+      <label>அடுத்த பில் எண் (Next Bill No)</label>
+      <input type="number" id="setNextBill" />
+      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveSettings()">💾 அமைப்புகளைச் சேமி</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Data Backup & Restore</h3>
+      <p style="font-size:12px; color:var(--muted);">உங்கள் புத்தகப் பட்டியல் மற்றும் பில் விவரங்களைப் பாதுகாப்பாக சேமித்து வைக்க Backup எடுத்துக்கொள்ளவும்.</p>
+      <div class="row">
+        <button class="btn btn-outline" style="flex:1;" onclick="exportBackup()">⬇️ Backup Download</button>
+        <label class="btn btn-gray" style="flex:1; margin:0; text-align:center;">
+          ⬆️ Restore
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </label>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="active" onclick="switchTab('bill', this)"><span class="ico">🧾</span>பில்</button>
+  <button onclick="switchTab('books', this)"><span class="ico">📚</span>புத்தகங்கள்</button>
+  <button onclick="switchTab('history', this)"><span class="ico">📊</span>வரலாறு</button>
+  <button onclick="switchTab('settings', this)"><span class="ico">⚙️</span>அமைப்புகள்</button>
+</nav>
+
+<!-- SCANNER MODAL -->
+<div id="scannerModal" class="modal">
+  <div class="modal-body">
+    <div class="between" style="margin-bottom:10px;">
+      <strong>📷 ISBN Barcode Scan செய்க</strong>
+      <button class="btn btn-sm btn-danger" onclick="closeScanner()">மூடு</button>
+    </div>
+    <div id="reader"></div>
+    <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:8px;">
+      புத்தகத்தின் பின்புறம் உள்ள Barcode-க்கு நேராக போனைப் பிடிக்கவும்
+    </p>
+    <div class="row" style="margin-top:8px;">
+      <input type="text" id="manualIsbnInput" placeholder="அல்லது ISBN எண் type செய்க" />
+      <button class="btn btn-primary" onclick="submitManualIsbn()">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT BOOK MODAL -->
+<div id="bookModal" class="modal">
+  <div class="modal-body">
+    <div class="between">
+      <strong id="bookModalTitle">புதிய புத்தகம்</strong>
+      <button class="btn btn-sm btn-gray" onclick="closeModal('bookModal')">✕</button>
+    </div>
+    <input type="hidden" id="editBookId" />
+    <label>ISBN / Barcode எண்</label>
+    <div class="row">
+      <input type="text" id="bkIsbn" placeholder="978..." />
+      <button class="btn btn-outline" onclick="openScanner('bookForm')">📷</button>
+    </div>
+    <label>புத்தகத்தின் பெயர் *</label>
+    <input type="text" id="bkName" placeholder="எ.கா: திருக்குறள் / பொன்னியின் செல்வன்" />
+    <div class="row">
+      <div style="flex:1;">
+        <label>விலை (₹) *</label>
+        <input type="number" id="bkPrice" placeholder="150" />
+      </div>
+      <div style="flex:1;">
+        <label>இருப்பு (Stock)</label>
+        <input type="number" id="bkStock" value="10" />
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px;">
+      <button class="btn btn-accent btn-block" onclick="saveBook()">💾 சேமிக்கவும்</button>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOM ONE-TIME ITEM MODAL -->
+<div id="customItemModal" class="modal">
+  <div class="modal-body">
+    <div class="between">
+      <strong>பொதுப் புத்தகம் சேர்க்க</strong>
+      <button class="btn btn-sm btn-gray" onclick="closeModal('customItemModal')">✕</button>
+    </div>
+    <label>புத்தகப் பெயர்</label>
+    <input type="text" id="custItemName" value="புத்தகம்" />
+    <label>விலை (₹)</label>
+    <input type="number" id="custItemPrice" placeholder="100" />
+    <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="addCustomItem()">பில்லில் சேர்</button>
+  </div>
+</div>
+
+<!-- BILL DONE / PDF PREVIEW MODAL -->
+<div id="billDoneModal" class="modal">
+  <div class="modal-body">
+    <div class="between" style="margin-bottom:8px;">
+      <strong style="color:var(--accent);">✅ பில் சேமிக்கப்பட்டது!</strong>
+      <button class="btn btn-sm btn-gray" onclick="closeModal('billDoneModal')">மூடு</button>
+    </div>
+    <img id="billPreviewImg" style="width:100%; border:1px solid var(--border); border-radius:8px; margin-bottom:10px;" />
+    <div class="row" style="margin-bottom:8px;">
+      <button class="btn btn-accent" style="flex:1;" onclick="shareCurrentPdf()">📤 WhatsApp PDF Share</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="downloadCurrentPdf()">⬇️ PDF Download</button>
+    </div>
+    <button class="btn btn-outline btn-block" onclick="shareWhatsAppText()">💬 WhatsApp Text Message</button>
+  </div>
+</div>
+
+<!-- Hidden helpers -->
+<div id="pdfQrHidden" style="display:none;"></div>
+<canvas id="pdfCanvas" style="display:none;"></canvas>
+<div id="toast" class="toast"></div>
+
+<!-- CDN Libraries (Cached Offline by sw.js) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+
+<script>
+  // --- SERVICE WORKER REGISTRATION ---
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  // --- ONLINE/OFFLINE BADGE ---
+  function updateNet() {
+    const el = document.getElementById('netStatus');
+    el.textContent = navigator.onLine ? 'Online' : 'Offline Mode';
+    el.style.background = navigator.onLine ? 'rgba(5,150,105,0.85)' : 'rgba(234,179,8,0.9)';
+  }
+  window.addEventListener('online', updateNet);
+  window.addEventListener('offline', updateNet);
+  updateNet();
+
+  // --- STATE & STORAGE ---
+  const DEFAULT_SETTINGS = {
+    shopTa: 'ஆரா புத்தகங்கள் (Aara Books)',
+    shopEn: 'Aara Books',
+    address: '',
+    phone: '',
+    upi: 'sasithangaswamy@okhdfcbank',
+    nextBillNo: 1001
+  };
+
+  let settings = JSON.parse(localStorage.getItem('ab_settings') || 'null') || { ...DEFAULT_SETTINGS };
+  let books = JSON.parse(localStorage.getItem('ab_books') || '[]');
+  let bills = JSON.parse(localStorage.getItem('ab_bills') || '[]');
+  let cart = [];
+  let currentBillObj = null;
+  let currentPdfBlob = null;
+  let pendingScanForNewBook = false;
+
+  function saveState() {
+    localStorage.setItem('ab_settings', JSON.stringify(settings));
+    localStorage.setItem('ab_books', JSON.stringify(books));
+    localStorage.setItem('ab_bills', JSON.stringify(bills));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2400);
+  }
+
+  function beep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = 1200;
+      gain.gain.value = 0.15;
+      osc.start();
+      setTimeout(() => { osc.stop(); ctx.close(); }, 100);
+    } catch (e) {}
+  }
+
+  // --- NAVIGATION ---
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (name === 'books') renderInventory();
+    if (name === 'history') renderHistory();
+    if (name === 'settings') loadSettingsUI();
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  // --- SETTINGS ---
+  function loadSettingsUI() {
+    document.getElementById('hdrShopName').textContent = settings.shopTa;
+    document.getElementById('setShopTa').value = settings.shopTa;
+    document.getElementById('setShopEn').value = settings.shopEn;
+    document.getElementById('setAddress').value = settings.address || '';
+    document.getElementById('setPhone').value = settings.phone || '';
+    document.getElementById('setUpi').value = settings.upi;
+    document.getElementById('setNextBill').value = settings.nextBillNo;
+  }
+
+  function saveSettings() {
+    settings.shopTa = document.getElementById('setShopTa').value.trim() || DEFAULT_SETTINGS.shopTa;
+    settings.shopEn = document.getElementById('setShopEn').value.trim() || DEFAULT_SETTINGS.shopEn;
+    settings.address = document.getElementById('setAddress').value.trim();
+    settings.phone = document.getElementById('setPhone').value.trim();
+    settings.upi = document.getElementById('setUpi').value.trim() || DEFAULT_SETTINGS.upi;
+    settings.nextBillNo = parseInt(document.getElementById('setNextBill').value) || 1001;
+    saveState();
+    loadSettingsUI();
+    updateTotals();
+    showToast('அமைப்புகள் சேமிக்கப்பட்டன!');
+  }
+
+  // --- BOOKS INVENTORY ---
+  function openBookModal(bookId = null, prefillIsbn = '') {
+    document.getElementById('editBookId').value = bookId || '';
+    if (bookId) {
+      const b = books.find(x => x.id === bookId);
+      document.getElementById('bookModalTitle').textContent = 'புத்தகம் திருத்த';
+      document.getElementById('bkIsbn').value = b.isbn || '';
+      document.getElementById('bkName').value = b.name;
+      document.getElementById('bkPrice').value = b.price;
+      document.getElementById('bkStock').value = b.stock ?? 0;
+    } else {
+      document.getElementById('bookModalTitle').textContent = 'புதிய புத்தகம் சேர்க்க';
+      document.getElementById('bkIsbn').value = prefillIsbn;
+      document.getElementById('bkName').value = '';
+      document.getElementById('bkPrice').value = '';
+      document.getElementById('bkStock').value = 10;
+    }
+    document.getElementById('bookModal').classList.add('open');
+  }
+
+  function saveBook() {
+    const id = document.getElementById('editBookId').value;
+    const isbn = document.getElementById('bkIsbn').value.trim();
+    const name = document.getElementById('bkName').value.trim();
+    const price = parseFloat(document.getElementById('bkPrice').value);
+    const stock = parseInt(document.getElementById('bkStock').value) || 0;
+
+    if (!name || isNaN(price) || price < 0) {
+      alert('புத்தகத்தின் பெயர் மற்றும் விலையைச் சரியாக உள்ளிடவும்.');
+      return;
+    }
+
+    let savedBook;
+    if (id) {
+      const idx = books.findIndex(x => x.id === id);
+      books[idx] = { ...books[idx], isbn, name, price, stock };
+      savedBook = books[idx];
+    } else {
+      savedBook = { id: 'B' + Date.now(), isbn, name, price, stock };
+      books.unshift(savedBook);
+    }
+    saveState();
+    closeModal('bookModal');
+    renderInventory();
+    showToast('புத்தகம் சேமிக்கப்பட்டது!');
+
+    if (pendingScanForNewBook) {
+      pendingScanForNewBook = false;
+      addToCart(savedBook);
+    }
+  }
+
+  function deleteBook(id) {
+    if (!confirm('இந்தப் புத்தகத்தை நீக்கவா?')) return;
+    books = books.filter(b => b.id !== id);
+    saveState();
+    renderInventory();
+  }
+
+  function renderInventory() {
+    const q = (document.getElementById('invSearch').value || '').toLowerCase();
+    const filtered = books.filter(b =>
+      b.name.toLowerCase().includes(q) || (b.isbn || '').toLowerCase().includes(q)
+    );
+    const box = document.getElementById('invList');
+    if (filtered.length === 0) {
+      box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">புத்தகங்கள் இல்லை. "புதிய புத்தகம் சேர்க்க" அழுத்தவும்.</div>';
+      return;
+    }
+    box.innerHTML = filtered.map(b => `
+      <div class="card between">
+        <div>
+          <strong>${esc(b.name)}</strong>
+          <div style="font-size:12px; color:var(--muted);">ISBN: ${esc(b.isbn || '-')} | Stock: ${b.stock ?? 0}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:800; color:var(--primary);">₹${b.price}</div>
+          <div class="row" style="margin-top:4px;">
+            <button class="btn btn-sm btn-gray" onclick="openBookModal('${b.id}')">✏️</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteBook('${b.id}')">🗑️</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // --- BARCODE SCANNER ---
+  let html5QrCode = null;
+  let scannerTarget = 'bill';
+  let scanLock = false;
+
+  async function openScanner(target) {
+    scannerTarget = target;
+    scanLock = false;
+    document.getElementById('manualIsbnInput').value = '';
+    document.getElementById('scannerModal').classList.add('open');
+
+    try {
+      html5QrCode = new Html5Qrcode("reader", {
+        experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+      });
+      await html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 12, qrbox: { width: 270, height: 130 } },
+        (decodedText) => {
+          if (scanLock) return;
+          scanLock = true;
+          beep();
+          handleScannedCode(decodedText.trim());
+        }
+      );
+    } catch (err) {
+      showToast('கேமரா அனுமதி (Camera Permission) தேவை!');
+    }
+  }
+
+  async function closeScanner() {
+    document.getElementById('scannerModal').classList.remove('open');
+    if (html5QrCode) {
+      try { await html5QrCode.stop(); html5QrCode.clear(); } catch (e) {}
+      html5QrCode = null;
+    }
+  }
+
+  function submitManualIsbn() {
+    const code = document.getElementById('manualIsbnInput').value.trim();
+    if (code) handleScannedCode(code);
+  }
+
+  async function handleScannedCode(code) {
+    await closeScanner();
+    if (scannerTarget === 'bookForm') {
+      document.getElementById('bkIsbn').value = code;
+      showToast('ISBN: ' + code);
+      return;
+    }
+    const found = books.find(b => b.isbn === code);
+    if (found) {
+      addToCart(found);
+      showToast('சேர்க்கப்பட்டது: ' + found.name);
+    } else {
+      if (confirm(`ISBN "${code}" பட்டியலில் இல்லை.\nஇதைப் புதிய புத்தகமாகச் சேர்க்கவா?`)) {
+        pendingScanForNewBook = true;
+        openBookModal(null, code);
+      }
+    }
+  }
+
+  // --- BILLING & CART ---
+  function renderBillSearch() {
+    const q = document.getElementById('billSearchInput').value.trim().toLowerCase();
+    const box = document.getElementById('billSearchResults');
+    if (!q) { box.style.display = 'none'; return; }
+    const hits = books.filter(b => b.name.toLowerCase().includes(q) || (b.isbn || '').toLowerCase().includes(q)).slice(0, 12);
+    if (hits.length === 0) {
+      box.innerHTML = '<div class="search-row" style="color:var(--muted);">பொருந்தும் புத்தகம் இல்லை</div>';
+    } else {
+      box.innerHTML = hits.map(b => `
+        <div class="search-row" onclick="selectSearchBook('${b.id}')">
+          <div><b>${esc(b.name)}</b><br><small style="color:var(--muted);">${esc(b.isbn || '')}</small></div>
+          <strong style="color:var(--primary);">₹${b.price}</strong>
+        </div>
+      `).join('');
+    }
+    box.style.display = 'block';
+  }
+
+  function selectSearchBook(id) {
+    const b = books.find(x => x.id === id);
+    if (b) addToCart(b);
+    document.getElementById('billSearchInput').value = '';
+    document.getElementById('billSearchResults').style.display = 'none';
+  }
+
+  function openCustomItemModal() {
+    document.getElementById('custItemName').value = 'புத்தகம்';
+    document.getElementById('custItemPrice').value = '';
+    document.getElementById('customItemModal').classList.add('open');
+  }
+
+  function addCustomItem() {
+    const name = document.getElementById('custItemName').value.trim() || 'புத்தகம்';
+    const price = parseFloat(document.getElementById('custItemPrice').value);
+    if (isNaN(price) || price <= 0) { alert('விலையை உள்ளிடவும்'); return; }
+    addToCart({ id: 'C' + Date.now(), name, price, isCustom: true });
+    closeModal('customItemModal');
+  }
+
+  function addToCart(book) {
+    const existing = cart.find(c => c.id === book.id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id: book.id, name: book.name, price: book.price, qty: 1, isCustom: !!book.isCustom });
+    }
+    renderCart();
+  }
+
+  function changeQty(idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function clearCart() {
+    if (cart.length && !confirm('பில்லை அழிக்கவா?')) return;
+    cart = [];
+    document.getElementById('discVal').value = 0;
+    document.getElementById('custName').value = '';
+    document.getElementById('custPhone').value = '';
+    renderCart();
+  }
+
+  function renderCart() {
+    document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    const list = document.getElementById('cartList');
+    const calc = document.getElementById('billCalcArea');
+
+    if (cart.length === 0) {
+      list.innerHTML = '<p style="color:var(--muted); text-align:center; font-size:13px;">புத்தகங்களை Scan செய்யவும் அல்லது தேடிச் சேர்க்கவும்</p>';
+      calc.style.display = 'none';
+      return;
+    }
+    calc.style.display = 'block';
+    list.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item between">
+        <div style="flex:1; padding-right:8px;">
+          <strong>${esc(item.name)}</strong>
+          <div style="font-size:12px; color:var(--muted);">₹${item.price} × ${item.qty} = <b>₹${(item.price * item.qty).toFixed(2)}</b></div>
+        </div>
+        <div class="qty-box">
+          <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+          <span style="min-width:20px; text-align:center; font-weight:700;">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+        </div>
+      </div>
+    `).join('');
+    updateTotals();
+  }
+
+  function getTotals() {
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const dVal = parseFloat(document.getElementById('discVal').value) || 0;
+    const dType = document.getElementById('discType').value;
+    let discount = dType === 'pct' ? (subtotal * dVal / 100) : dVal;
+    if (discount > subtotal) discount = subtotal;
+    if (discount < 0) discount = 0;
+    const total = Math.max(0, subtotal - discount);
+    return { subtotal, discount, total };
+  }
+
+  function getUpiLink(amount, billNo) {
+    return `upi://pay?pa=${encodeURIComponent(settings.upi)}&pn=${encodeURIComponent(settings.shopEn)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Bill #' + billNo)}`;
+  }
+
+  function updateTotals() {
+    const { subtotal, discount, total } = getTotals();
+    document.getElementById('lblSubtotal').textContent = '₹' + subtotal.toFixed(2);
+    document.getElementById('lblDiscount').textContent = '- ₹' + discount.toFixed(2);
+    document.getElementById('lblGrandTotal').textContent = '₹' + total.toFixed(2);
+    toggleUpiPreview(total);
+  }
+
+  function toggleUpiPreview(totalAmt) {
+    const mode = document.getElementById('payMode').value;
+    const box = document.getElementById('upiLiveCard');
+    if (mode !== 'UPI' || cart.length === 0) { box.style.display = 'none'; return; }
+    const amt = totalAmt ?? getTotals().total;
+    box.style.display = 'block';
+    document.getElementById('qrAmtText').textContent = '₹' + amt.toFixed(2);
+    document.getElementById('upiIdText').textContent = settings.upi;
+    const target = document.getElementById('upiQrPreview');
+    target.innerHTML = '';
+    new QRCode(target, {
+      text: getUpiLink(amt, settings.nextBillNo),
+      width: 170,
+      height: 170,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+
+  // --- SAVE BILL & GENERATE PDF ---
+  async function completeAndShareBill() {
+    if (cart.length === 0) return;
+    const { subtotal, discount, total } = getTotals();
+    const billNo = settings.nextBillNo;
+    settings.nextBillNo += 1;
+
+    // Update stock
+    cart.forEach(item => {
+      if (!item.isCustom) {
+        const b = books.find(x => x.id === item.id);
+        if (b && typeof b.stock === 'number') b.stock = Math.max(0, b.stock - item.qty);
+      }
+    });
+
+    const bill = {
+      billNo,
+      dateIso: new Date().toISOString(),
+      custName: document.getElementById('custName').value.trim() || 'Walk-in Customer',
+      custPhone: document.getElementById('custPhone').value.trim(),
+      payMode: document.getElementById('payMode').value,
+      items: JSON.parse(JSON.stringify(cart)),
+      subtotal,
+      discount,
+      total
+    };
+    bills.unshift(bill);
+    saveState();
+
+    cart = [];
+    document.getElementById('discVal').value = 0;
+    document.getElementById('custName').value = '';
+    document.getElementById('custPhone').value = '';
+    renderCart();
+
+    await prepareBillPdf(bill);
+    document.getElementById('billDoneModal').classList.add('open');
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+      const test = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && cur) {
+        lines.push(cur); cur = w;
+      } else { cur = test; }
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
+
+  async function prepareBillPdf(bill) {
+    currentBillObj = bill;
+    // Render Dynamic UPI QR onto hidden div first
+    const qrDiv = document.getElementById('pdfQrHidden');
+    qrDiv.innerHTML = '';
+    new QRCode(qrDiv, {
+      text: getUpiLink(bill.total, bill.billNo),
+      width: 220,
+      height: 220,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    const canvas = document.getElementById('pdfCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 760;
+
+    // Pre-calculate item row heights
+    ctx.font = '21px system-ui, "Noto Sans Tamil", sans-serif';
+    const itemLayouts = bill.items.map(it => {
+      const lines = wrapLines(ctx, it.name, 340);
+      return { it, lines, h: Math.max(38, lines.length * 27 + 12) };
+    });
+    const itemsHeight = itemLayouts.reduce((s, r) => s + r.h, 0);
+    const H = 310 + itemsHeight + 300;
+
+    canvas.width = W;
+    canvas.height = H;
+
+    // White background
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    // Top Blue Header Band
+    ctx.fillStyle = '#1e3a8a';
+    ctx.fillRect(0, 0, W, 130);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 30px system-ui, "Noto Sans Tamil", sans-serif';
+    ctx.fillText(settings.shopTa, W / 2, 52);
+
+    ctx.font = '18px system-ui, "Noto Sans Tamil", sans-serif';
+    const subLine = [settings.address, settings.phone ? 'Ph: ' + settings.phone : ''].filter(Boolean).join('  |  ');
+    if (subLine) ctx.fillText(subLine, W / 2, 86);
+    ctx.font = 'bold 16px system-ui, sans-serif';
+    ctx.fillText('CASH BILL / ESTIMATE (Non-GST)', W / 2, 114);
+
+    // Bill Meta
+    ctx.fillStyle = '#0f172a';
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 20px system-ui, sans-serif';
+    ctx.fillText('Bill No: #' + bill.billNo, 32, 170);
+    ctx.font = '18px system-ui, "Noto Sans Tamil", sans-serif';
+    ctx.fillText('Customer: ' + bill.custName, 32, 202);
+
+    ctx.textAlign = 'right';
+    const dt = new Date(bill.dateIso);
+    ctx.fillText(dt.toLocaleDateString('en-IN') + ' ' + dt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }), W - 32, 170);
+    ctx.fillText('Pay Mode: ' + bill.payMode, W - 32, 202);
+
+    // Table Header
+    let y = 230;
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(28, y, W - 56, 42);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 18px system-ui, "Noto Sans Tamil", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('No', 40, y + 27);
+    ctx.fillText('Book Name / புத்தகம்', 90, y + 27);
+    ctx.textAlign = 'right';
+    ctx.fillText('Qty', 500, y + 27);
+    ctx.fillText('Rate', 600, y + 27);
+    ctx.fillText('Total', W - 40, y + 27);
+
+    y += 52;
+    itemLayouts.forEach((row, idx) => {
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '20px system-ui, "Noto Sans Tamil", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(String(idx + 1), 40, y + 22);
+      row.lines.forEach((ln, li) => ctx.fillText(ln, 90, y + 22 + li * 26));
+      ctx.textAlign = 'right';
+      ctx.fillText(String(row.it.qty), 500, y + 22);
+      ctx.fillText(row.it.price.toFixed(0), 600, y + 22);
+      ctx.fillText((row.it.price * row.it.qty).toFixed(2), W - 40, y + 22);
+
+      y += row.h;
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.beginPath(); ctx.moveTo(28, y - 6); ctx.lineTo(W - 28, y - 6); ctx.stroke();
+    });
+
+    // Totals & QR Footer
+    y += 18;
+    const qrCanvas = qrDiv.querySelector('canvas');
+    if (qrCanvas) {
+      ctx.drawImage(qrCanvas, 34, y, 165, 165);
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'bold 16px system-ui, sans-serif';
+    ctx.fillText('Scan & Pay via UPI', 34, y + 188);
+    ctx.fillStyle = '#475569';
+    ctx.font = '14px system-ui, sans-serif';
+    ctx.fillText(settings.upi, 34, y + 210);
+
+    // Right side totals
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '20px system-ui, sans-serif';
+    ctx.fillText('Subtotal: ₹' + bill.subtotal.toFixed(2), W - 36, y + 30);
+    if (bill.discount > 0) {
+      ctx.fillText('Discount: - ₹' + bill.discount.toFixed(2), W - 36, y + 64);
+    }
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'bold 30px system-ui, sans-serif';
+    ctx.fillText('Total: ₹' + bill.total.toFixed(2), W - 36, y + 115);
+
+    ctx.fillStyle = '#059669';
+    ctx.font = 'bold 20px system-ui, "Noto Sans Tamil", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('நன்றி! மீண்டும் வருக!  |  Thank You!', W / 2, H - 30);
+
+    const imgData = canvas.toDataURL('image/png');
+    document.getElementById('billPreviewImg').src = imgData;
+
+    const { jsPDF } = window.jspdf;
+    const pdfW = 148;
+    const pdfH = Math.max(140, (H * pdfW) / W);
+    const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: [pdfW, pdfH] });
+    doc.addImage(imgData, 'PNG', 0, 0, pdfW, pdfH);
+    currentPdfBlob = doc.output('blob');
+  }
+
+  async function shareCurrentPdf() {
+    if (!currentPdfBlob || !currentBillObj) return;
+    const fileName = `AaraBooks_Bill_${currentBillObj.billNo}.pdf`;
+    const file = new File([currentPdfBlob], fileName, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: `${settings.shopEn} - Bill #${currentBillObj.billNo}`,
+          text: `${settings.shopTa} பில் #${currentBillObj.billNo} - ₹${currentBillObj.total.toFixed(2)}`
+        });
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+      }
+    }
+    downloadCurrentPdf();
+    showToast('PDF பதிவிறக்கம் செய்யப்பட்டது — WhatsApp-ல் அனுப்பவும்!');
+  }
+
+  function downloadCurrentPdf() {
+    if (!currentPdfBlob || !currentBillObj) return;
+    const url = URL.createObjectURL(currentPdfBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `AaraBooks_Bill_${currentBillObj.billNo}.pdf`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function shareWhatsAppText() {
+    if (!currentBillObj) return;
+    const b = currentBillObj;
+    const lines = [
+      `*${settings.shopTa}*`,
+      `Bill No: #${b.billNo}`,
+      ...b.items.map(i => `• ${i.name} x${i.qty} = ₹${(i.price * i.qty).toFixed(2)}`),
+      b.discount > 0 ? `Discount: -₹${b.discount.toFixed(2)}` : '',
+      `*Total: ₹${b.total.toFixed(2)}*`,
+      `UPI: ${settings.upi}`,
+      `நன்றி! மீண்டும் வருக!`
+    ].filter(Boolean).join('\n');
+    const ph = (b.custPhone || '').replace(/\D/g, '');
+    const waUrl = ph.length >= 10
+      ? `https://wa.me/${ph.length === 10 ? '91' + ph : ph}?text=${encodeURIComponent(lines)}`
+      : `https://wa.me/?text=${encodeURIComponent(lines)}`;
+    window.open(waUrl, '_blank');
+  }
+
+  // --- HISTORY ---
+  function renderHistory() {
+    const todayStr = new Date().toLocaleDateString('en-IN');
+    const todayBills = bills.filter(b => new Date(b.dateIso).toLocaleDateString('en-IN') === todayStr);
+    const todaySum = todayBills.reduce((s, b) => s + b.total, 0);
+    document.getElementById('statTodaySales').textContent = '₹' + todaySum.toFixed(0);
+    document.getElementById('statTodayCount').textContent = todayBills.length;
+
+    const q = (document.getElementById('histSearch').value || '').toLowerCase();
+    const list = bills.filter(b =>
+      String(b.billNo).includes(q) || (b.custName || '').toLowerCase().includes(q)
+    );
+    const el = document.getElementById('historyList');
+    if (list.length === 0) {
+      el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">பில்கள் எதுவும் இல்லை</div>';
+      return;
+    }
+    el.innerHTML = list.slice(0, 60).map(b => `
+      <div class="card between">
+        <div>
+          <strong>#${b.billNo} — ${esc(b.custName)}</strong>
+          <div style="font-size:12px; color:var(--muted);">${new Date(b.dateIso).toLocaleString('en-IN')} • <span class="pill">${b.payMode}</span></div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:800; color:var(--primary);">₹${b.total.toFixed(2)}</div>
+          <button class="btn btn-sm btn-outline" style="margin-top:4px;" onclick="reopenBill(${b.billNo})">📄 PDF</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function reopenBill(billNo) {
+    const b = bills.find(x => x.billNo === billNo);
+    if (!b) return;
+    await prepareBillPdf(b);
+    document.getElementById('billDoneModal').classList.add('open');
+  }
+
+  // --- BACKUP ---
+  function exportBackup() {
+    const data = JSON.stringify({ settings, books, bills }, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `AaraBooks_Backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function importBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const d = JSON.parse(reader.result);
+        if (d.settings) settings = d.settings;
+        if (Array.isArray(d.books)) books = d.books;
+        if (Array.isArray(d.bills)) bills = d.bills;
+        saveState();
+        loadSettingsUI();
+        renderInventory();
+        renderHistory();
+        showToast('Backup வெற்றிகரமாக Restore ஆனது!');
+      } catch (err) { alert('தவறான Backup கோப்பு!'); }
+    };
+    reader.readAsText(file);
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  loadSettingsUI();
+</script>
+</body>
+</html>
