@@ -2,57 +2,87 @@
 <html lang="ta">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
 <meta name="theme-color" content="#1e3a8a"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
 <title>Aara Books - Billing</title>
 <link rel="manifest" href="./manifest.json"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a8a'/%3E%3Cpath d='M25 28c0-3 3-5 6-5h17v50H31c-3 0-6 2-6 5V28zm50 0c0-3-3-5-6-5H52v50h17c3 0 6 2 6 5V28z' fill='%23fff'/%3E%3C/svg%3E"/>
 <style>
-:root{--p:#1e3a8a;--pl:#eff6ff;--a:#059669;--d:#dc2626;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0}
+:root{--p:#1e3a8a;--pl:#eff6ff;--a:#059669;--d:#dc2626;--w:#d97706;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--t);padding-bottom:74px}
-header{background:var(--p);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-header h1{margin:0;font-size:17px} header small{font-size:11px;opacity:.85;display:block}
-.badge{font-size:11px;padding:3px 8px;border-radius:12px;background:rgba(255,255,255,.2)}
-.wrap{padding:12px;max-width:600px;margin:auto}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--t);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--p);color:#fff;padding:11px 14px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:16px;line-height:1.25} header small{font-size:11px;opacity:.85;display:block}
+.badge{font-size:11px;padding:4px 8px;border-radius:12px;background:rgba(255,255,255,.2);white-space:nowrap}
+.wrap{padding:11px;max-width:600px;margin:auto}
 .tab{display:none}.tab.active{display:block}
-.card{background:var(--c);border-radius:12px;padding:13px;margin-bottom:11px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--b)}
-.row{display:flex;gap:8px;align-items:center}.btw{display:flex;justify-content:space-between;align-items:center}
-input,select{width:100%;padding:10px 11px;border:1px solid var(--b);border-radius:8px;font-size:15px;font-family:inherit;background:#fff}
+.card{background:var(--c);border-radius:12px;padding:13px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--b)}
+.row{display:flex;gap:8px;align-items:center}.btw{display:flex;justify-content:space-between;align-items:center;gap:8px}
+input,select{width:100%;padding:10px 11px;border:1px solid var(--b);border-radius:8px;font-size:16px;font-family:inherit;background:#fff;color:var(--t)}
 label{display:block;font-size:12px;color:var(--m);margin:8px 0 4px;font-weight:600}
-.btn{border:none;border-radius:9px;padding:10px 13px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit}
-.bp{background:var(--p);color:#fff}.ba{background:var(--a);color:#fff}.bd{background:var(--d);color:#fff}
+.btn{border:none;border-radius:9px;padding:10px 13px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.bp{background:var(--p);color:#fff}.ba{background:var(--a);color:#fff}.bd{background:var(--d);color:#fff}.bw{background:var(--w);color:#fff}
 .bo{background:#fff;color:var(--p);border:1.5px solid var(--p)}.bg{background:#e2e8f0;color:var(--t)}
 .blk{width:100%}.bsm{padding:6px 9px;font-size:12px;border-radius:6px}
 .ci{border-bottom:1px dashed var(--b);padding:9px 0}.ci:last-child{border-bottom:none}
-.qb{display:flex;align-items:center;gap:6px}
-.qbtn{width:30px;height:30px;border-radius:6px;border:1px solid var(--b);background:var(--pl);color:var(--p);font-weight:700;font-size:16px}
+.qb{display:flex;align-items:center;gap:5px}
+.qbtn{width:32px;height:32px;border-radius:7px;border:1px solid var(--b);background:var(--pl);color:var(--p);font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.qnum{min-width:26px;text-align:center;font-weight:700;padding:4px;border-radius:6px;background:#f8fafc;border:1px solid var(--b);font-size:14px}
 .sum{display:flex;justify-content:space-between;margin:5px 0;font-size:14px}
 .gt{font-size:19px;font-weight:800;color:var(--p);border-top:2px solid var(--b);padding-top:8px;margin-top:8px}
-nav.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:flex;z-index:30;height:62px}
+nav.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:flex;z-index:30;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
 nav.bnav button{flex:1;border:none;background:none;color:var(--m);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;padding:0}
 nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-size:18px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:12px}
 .modal.open{display:flex}
-.mb{background:#fff;border-radius:14px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;padding:15px}
-#reader{width:100%;border-radius:10px;overflow:hidden;background:#000}
-.sres{max-height:180px;overflow-y:auto;border:1px solid var(--b);border-radius:8px;margin-top:6px;background:#fff}
-.srow{padding:9px 12px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.qrb{text-align:center;padding:10px;background:#fff;border:1px solid var(--b);border-radius:10px;margin-top:10px}
+.mb{background:#fff;border-radius:14px;width:100%;max-width:460px;max-height:90dvh;overflow-y:auto;padding:15px}
+#reader{width:100%;border-radius:10px;overflow:hidden;background:#000;min-height:220px}
+.sres{max-height:200px;overflow-y:auto;border:1px solid var(--b);border-radius:8px;margin-top:6px;background:#fff}
+.srow{padding:10px 12px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.srow:active{background:var(--pl)}
+.qrb{text-align:center;padding:11px;background:#fff;border:1px solid var(--b);border-radius:10px;margin-top:10px}
 #upiQrPreview{display:inline-block;padding:8px;background:#fff}
 .pill{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--pl);color:var(--p);font-weight:600}
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
-.sb{background:#fff;padding:11px;border-radius:10px;border:1px solid var(--b);text-align:center}.sb b{font-size:18px;color:var(--p);display:block;margin-top:3px}
-.toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:60;display:none}
+.pill-warn{background:#fef3c7;color:#92400e}
+.pill-cred{background:#fee2e2;color:#b91c1c}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sb{background:#fff;padding:10px;border-radius:10px;border:1px solid var(--b);text-align:center}.sb span{font-size:12px;color:var(--m)}.sb b{font-size:17px;color:var(--p);display:block;margin-top:3px}
+.toast{position:fixed;bottom:calc(74px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:60;display:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.chkrow{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t);margin-top:8px}
+.chkrow input{width:18px;height:18px;margin:0}
+.cbcard{border:1px solid var(--b);border-radius:10px;padding:10px;margin-bottom:8px;background:#f8fafc}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;width:100%;max-width:58mm;margin:0 auto;font-family:monospace,system-ui,"Noto Sans Tamil",sans-serif;font-size:12px;color:#000}
+  #printArea h2,#printArea p{margin:2px 0;text-align:center}
+  #printArea table{width:100%;border-collapse:collapse;margin:6px 0}
+  #printArea th,#printArea td{padding:3px 0;border-bottom:1px dashed #999;font-size:11px}
+  #printArea .r{text-align:right}
+}
 </style>
 </head>
 <body>
 <header>
   <div><h1 id="hdrShopName">ஆரா புத்தகங்கள் (Aara Books)</h1><small>Offline Billing • Non-GST</small></div>
-  <span class="badge" id="netStatus">Online</span>
+  <div class="row" style="gap:6px">
+    <button id="installBtn" class="btn bsm bw" style="display:none" onclick="installApp()">📲 Install</button>
+    <span class="badge" id="netStatus">Online</span>
+  </div>
 </header>
 
 <div class="wrap">
   <section id="tab-bill" class="tab active">
+    <div id="editBanner" class="card" style="display:none;background:#fef3c7;border-color:#f59e0b;padding:10px 12px">
+      <div class="btw">
+        <strong style="font-size:13px;color:#92400e" id="editBannerTxt">✏️ பில் திருத்தம்</strong>
+        <button class="btn bsm bd" onclick="cancelEdit()">ரத்து</button>
+      </div>
+    </div>
+
     <div class="card">
       <div class="btw" style="margin-bottom:6px">
         <strong style="font-size:13px;color:var(--p)">👤 வாடிக்கையாளர் (Customer)</strong>
@@ -60,7 +90,7 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
       </div>
       <div class="row">
         <input type="text" id="custName" placeholder="வாடிக்கையாளர் பெயர்" oninput="renderCustSug()"/>
-        <input type="tel" id="custPhone" placeholder="போன் / WhatsApp எண்" oninput="renderCustSug()"/>
+        <input type="tel" id="custPhone" placeholder="போன் / WhatsApp" oninput="renderCustSug()"/>
       </div>
       <div id="custSugBox" class="sres" style="display:none"></div>
     </div>
@@ -82,11 +112,15 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
       <div id="cartList"><p style="color:var(--m);text-align:center;font-size:13px">புத்தகங்களை Scan செய்யவும் அல்லது தேடிச் சேர்க்கவும்</p></div>
       <div id="billCalcArea" style="display:none;margin-top:10px;border-top:1px solid var(--b);padding-top:10px">
         <div class="row">
-          <div style="flex:1"><label>தள்ளுபடி (Discount)</label><input type="number" id="discVal" value="0" min="0" oninput="updateTotals()"/></div>
+          <div style="flex:1"><label>தள்ளுபடி (Discount)</label><input type="number" id="discVal" value="0" min="0" inputmode="decimal" oninput="updateTotals()"/></div>
           <div style="width:85px"><label>வகை</label><select id="discType" onchange="updateTotals()"><option value="rs">₹</option><option value="pct">%</option></select></div>
         </div>
         <label>கட்டண முறை (Payment)</label>
-        <select id="payMode" onchange="toggleUpi()"><option value="UPI">UPI (QR Scan)</option><option value="Cash">ரொக்கம் (Cash)</option></select>
+        <select id="payMode" onchange="toggleUpi()">
+          <option value="UPI">UPI (QR Scan)</option>
+          <option value="Cash">ரொக்கம் (Cash)</option>
+          <option value="Credit">நிலுவை / கடன் (Unpaid)</option>
+        </select>
         <div style="margin-top:10px">
           <div class="sum"><span>கூட்டுத்தொகை</span><span id="lblSub">₹0.00</span></div>
           <div class="sum"><span>தள்ளுபடி</span><span id="lblDisc">- ₹0.00</span></div>
@@ -95,9 +129,13 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
         <div id="upiLiveCard" class="qrb">
           <div style="font-size:12px;font-weight:700;color:var(--p);margin-bottom:4px">UPI QR — <span id="qrAmt">₹0</span></div>
           <div id="upiQrPreview"></div>
-          <div style="font-size:11px;color:var(--m)" id="upiIdTxt"></div>
+          <div style="font-size:11px;color:var(--m);margin-bottom:8px" id="upiIdTxt"></div>
+          <a id="upiPayBtn" class="btn bsm bo" href="#">💳 Open UPI App (GPay / PhonePe)</a>
         </div>
-        <button class="btn ba blk" style="margin-top:12px" onclick="completeBill()">📄 Save & PDF WhatsApp Share</button>
+        <div class="row" style="margin-top:12px">
+          <button id="btnSaveOnly" class="btn bo" style="flex:1" onclick="completeBill(false)">💾 Save Only</button>
+          <button id="btnSaveShare" class="btn ba" style="flex:1.4" onclick="completeBill(true)">📄 Save & PDF Share</button>
+        </div>
       </div>
     </div>
   </section>
@@ -120,10 +158,11 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
 
   <section id="tab-history" class="tab">
     <div class="sg">
-      <div class="sb"><span>இன்றைய விற்பனை</span><b id="stSales">₹0</b></div>
-      <div class="sb"><span>இன்றைய பில்கள்</span><b id="stCnt">0</b></div>
+      <div class="sb"><span>இன்றைய விற்பனை (<span id="stCnt">0</span>)</span><b id="stSales">₹0</b></div>
+      <div class="sb"><span>ரொக்கம் / UPI</span><b style="font-size:13px;line-height:1.4" id="stSplit">₹0 / ₹0</b></div>
     </div>
-    <div class="card"><input type="text" id="histSearch" placeholder="Bill No, பெயர், போன் தேடுக..." oninput="renderHist()"/></div>
+    <div id="stCreditBar" class="card" style="display:none;background:#fef2f2;border-color:#fecaca;padding:9px 12px;font-size:13px;color:#b91c1c;text-align:center;font-weight:700"></div>
+    <div class="card"><input type="text" id="histSearch" placeholder="Bill No, பெயர், போன், Credit தேடுக..." oninput="renderHist()"/></div>
     <div id="histList"></div>
   </section>
 
@@ -135,15 +174,20 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
       <label>முகவரி (Address)</label><input id="setAddr" placeholder="முகவரி"/>
       <label>போன் எண் (Phone)</label><input type="tel" id="setPh" placeholder="9876543210"/>
       <label>UPI ID</label><input id="setUpi"/>
-      <label>அடுத்த பில் எண்</label><input type="number" id="setBillNo"/>
+      <label>அடுத்த பில் எண்</label><input type="number" id="setBillNo" inputmode="numeric"/>
       <button class="btn bp blk" style="margin-top:12px" onclick="saveSettings()">💾 சேமிக்கவும்</button>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">Data Backup & Restore</h3>
-      <div class="row">
-        <button class="btn bo" style="flex:1" onclick="exportBackup()">⬇️ Backup</button>
-        <label class="btn bg" style="flex:1;margin:0;text-align:center">⬆️ Restore<input type="file" accept=".json" style="display:none" onchange="importBackup(event)"/></label>
+      <h3 style="margin-top:0;margin-bottom:6px">Data Backup & Restore</h3>
+      <div id="lastBackupTxt" style="font-size:12px;color:var(--m);margin-bottom:10px">கடைசி Backup: இல்லை</div>
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn ba" style="flex:1" onclick="shareBackup()">📤 Share Backup</button>
+        <button class="btn bo" style="flex:1" onclick="exportBackup()">⬇️ Download</button>
       </div>
+      <label class="btn bg blk" style="margin:0;text-align:center">⬆️ Restore Backup (.json)<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)"/></label>
+    </div>
+    <div class="card" style="font-size:12px;color:var(--m)">
+      <strong>Android App குறிப்பு:</strong> Chrome மெனு (⋮) → <b>Add to Home screen / Install App</b> மூலம் உங்கள் போனில் ஆப் போலப் பயன்படுத்தலாம்.
     </div>
   </section>
 </div>
@@ -157,9 +201,17 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
 </nav>
 
 <div id="scannerModal" class="modal"><div class="mb">
-  <div class="btw" style="margin-bottom:8px"><strong>📷 ISBN Barcode Scan</strong><button class="btn bsm bd" onclick="closeScanner()">மூடு</button></div>
+  <div class="btw" style="margin-bottom:8px">
+    <strong>📷 ISBN Barcode Scan</strong>
+    <div class="row" style="gap:6px">
+      <button id="torchBtn" class="btn bsm bw" style="display:none" onclick="toggleTorch()">🔦 Flash</button>
+      <button class="btn bsm bd" onclick="closeScanner()">மூடு</button>
+    </div>
+  </div>
   <div id="reader"></div>
-  <div class="row" style="margin-top:8px"><input id="manIsbn" placeholder="அல்லது ISBN type செய்க"/><button class="btn bp" onclick="subManIsbn()">OK</button></div>
+  <label id="contScanWrap" class="chkrow"><input type="checkbox" id="contScanChk"/> தொடர் ஸ்கேன் (Continuous Scan)</label>
+  <div id="scHint" style="font-size:11px;color:var(--m);margin-top:4px">புத்தகத்தின் பார்கோடை பெட்டிக்குள் நேராகப் பிடிக்கவும்</div>
+  <div class="row" style="margin-top:8px"><input id="manIsbn" placeholder="அல்லது ISBN type செய்க" inputmode="numeric"/><button class="btn bp" onclick="subManIsbn()">OK</button></div>
 </div></div>
 
 <div id="bookModal" class="modal"><div class="mb">
@@ -168,8 +220,8 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
   <label>ISBN / Barcode</label><div class="row"><input id="bkIsbn" placeholder="978..."/><button class="btn bo" onclick="openScanner('bookForm')">📷</button></div>
   <label>புத்தகப் பெயர் *</label><input id="bkName"/>
   <div class="row">
-    <div style="flex:1"><label>விலை (₹) *</label><input type="number" id="bkPrice"/></div>
-    <div style="flex:1"><label>Stock</label><input type="number" id="bkStock" value="10"/></div>
+    <div style="flex:1"><label>விலை (₹) *</label><input type="number" id="bkPrice" inputmode="decimal"/></div>
+    <div style="flex:1"><label>Stock</label><input type="number" id="bkStock" value="10" inputmode="numeric"/></div>
   </div>
   <button class="btn ba blk" style="margin-top:12px" onclick="saveBook()">💾 சேமி</button>
 </div></div>
@@ -183,23 +235,50 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
   <button class="btn ba blk" style="margin-top:12px" onclick="saveCustModal()">💾 சேமி</button>
 </div></div>
 
+<div id="custBillsModal" class="modal"><div class="mb">
+  <div class="btw" style="margin-bottom:6px">
+    <strong id="cbTitle" style="color:var(--p)">வாடிக்கையாளர் பில்கள்</strong>
+    <button class="btn bsm bg" onclick="cm('custBillsModal')">மூடு</button>
+  </div>
+  <div id="cbSummary" style="font-size:12px;color:var(--m);margin-bottom:10px"></div>
+  <div id="cbList" style="max-height:55dvh;overflow-y:auto"></div>
+  <button id="cbNewBillBtn" class="btn bp blk" style="margin-top:10px">➕ இவருக்கு புதிய பில் போட</button>
+</div></div>
+
 <div id="customItemModal" class="modal"><div class="mb">
   <div class="btw"><strong>பொதுப் புத்தகம்</strong><button class="btn bsm bg" onclick="cm('customItemModal')">✕</button></div>
   <label>புத்தகப் பெயர்</label><input id="ciName" value="புத்தகம்"/>
-  <label>விலை (₹)</label><input type="number" id="ciPrice"/>
+  <label>விலை (₹)</label><input type="number" id="ciPrice" inputmode="decimal"/>
   <button class="btn bp blk" style="margin-top:12px" onclick="addCustomItem()">சேர்</button>
 </div></div>
 
+<div id="editCartModal" class="modal"><div class="mb">
+  <div class="btw"><strong>புத்தக விவரம் திருத்த</strong><button class="btn bsm bg" onclick="cm('editCartModal')">✕</button></div>
+  <input type="hidden" id="ecIdx"/>
+  <label>புத்தகப் பெயர்</label><input id="ecName"/>
+  <div class="row">
+    <div style="flex:1"><label>விலை (₹)</label><input type="number" id="ecPrice" inputmode="decimal"/></div>
+    <div style="flex:1"><label>எண்ணிக்கை (Qty)</label><input type="number" id="ecQty" inputmode="numeric"/></div>
+  </div>
+  <button class="btn ba blk" style="margin-top:12px" onclick="saveCartEdit()">💾 மாற்றவும்</button>
+</div></div>
+
 <div id="billDoneModal" class="modal"><div class="mb">
-  <div class="btw" style="margin-bottom:8px"><strong style="color:var(--a)">✅ பில் சேமிக்கப்பட்டது!</strong><button class="btn bsm bg" onclick="cm('billDoneModal')">மூடு</button></div>
+  <div class="btw" style="margin-bottom:6px"><strong style="color:var(--a)">✅ பில் சேமிக்கப்பட்டது!</strong><button class="btn bsm bg" onclick="cm('billDoneModal')">மூடு</button></div>
+  <div id="doneCustInfo" style="font-size:12px;color:var(--m);margin-bottom:8px"></div>
   <img id="billPrevImg" style="width:100%;border:1px solid var(--b);border-radius:8px;margin-bottom:10px"/>
   <div class="row" style="margin-bottom:8px">
     <button class="btn ba" style="flex:1" onclick="sharePdf()">📤 WhatsApp PDF</button>
     <button class="btn bp" style="flex:1" onclick="dlPdf()">⬇️ Download</button>
   </div>
-  <button class="btn bo blk" onclick="shareWaText()">💬 WhatsApp Text Message</button>
+  <div class="row">
+    <button class="btn bo" style="flex:1" onclick="shareWaText()">💬 WhatsApp Text</button>
+    <button class="btn bg" style="flex:1" onclick="printBill()">🖨️ Print</button>
+    <button class="btn bw" onclick="curBill&&editBill(curBill.billNo)">✏️ Edit</button>
+  </div>
 </div></div>
 
+<div id="printArea"></div>
 <div id="pdfQrHidden" style="display:none"></div>
 <canvas id="pdfCanvas" style="display:none"></canvas>
 <div id="toast" class="toast"></div>
@@ -209,292 +288,27 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
 <script>
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-function upNet(){const e=document.getElementById('netStatus');e.textContent=navigator.onLine?'Online':'Offline Mode';e.style.background=navigator.onLine?'rgba(5,150,105,.85)':'rgba(234,179,8,.9)';}
+
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  document.getElementById('installBtn').style.display='inline-flex';
+});
+async function installApp(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  const{outcome}=await deferredPrompt.userChoice;
+  if(outcome==='accepted')document.getElementById('installBtn').style.display='none';
+  deferredPrompt=null;
+}
+
+function upNet(){
+  const e=document.getElementById('netStatus');
+  e.textContent=navigator.onLine?'Online':'Offline Mode';
+  e.style.background=navigator.onLine?'rgba(5,150,105,.85)':'rgba(234,179,8,.9)';
+}
 window.addEventListener('online',upNet);window.addEventListener('offline',upNet);upNet();
 
 const DEF={shopTa:'ஆரா புத்தகங்கள் (Aara Books)',shopEn:'Aara Books',address:'',phone:'',upi:'sasithangaswamy@okhdfcbank',nextBillNo:1001};
 let settings=JSON.parse(localStorage.getItem('ab_settings')||'null')||{...DEF};
-let books=JSON.parse(localStorage.getItem('ab_books')||'[]');
-let customers=JSON.parse(localStorage.getItem('ab_customers')||'[]');
-let bills=JSON.parse(localStorage.getItem('ab_bills')||'[]');
-let cart=[],curBill=null,curPdf=null,pendNew=false,qrInst=null,scTarget='bill',scLock=false;
-
-function saveAll(){localStorage.setItem('ab_settings',JSON.stringify(settings));localStorage.setItem('ab_books',JSON.stringify(books));localStorage.setItem('ab_customers',JSON.stringify(customers));localStorage.setItem('ab_bills',JSON.stringify(bills));}
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300);}
-function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=1200;g.gain.value=.15;o.start();setTimeout(()=>{o.stop();c.close();},100);}catch(e){}}
-function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-function cm(id){document.getElementById(id).classList.remove('open');}
-
-function switchTab(n,btn){
-  document.querySelectorAll('.tab').forEach(p=>p.classList.remove('active'));
-  document.getElementById('tab-'+n).classList.add('active');
-  document.querySelectorAll('.bnav button').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  else{const m={bill:0,books:1,customers:2,history:3,settings:4};document.querySelectorAll('.bnav button')[m[n]].classList.add('active');}
-  if(n==='books')renderInv();if(n==='customers')renderCusts();if(n==='history')renderHist();if(n==='settings')loadSetUI();
-}
-
-function loadSetUI(){
-  document.getElementById('hdrShopName').textContent=settings.shopTa;
-  document.getElementById('setTa').value=settings.shopTa;document.getElementById('setEn').value=settings.shopEn;
-  document.getElementById('setAddr').value=settings.address||'';document.getElementById('setPh').value=settings.phone||'';
-  document.getElementById('setUpi').value=settings.upi;document.getElementById('setBillNo').value=settings.nextBillNo;
-}
-function saveSettings(){
-  settings.shopTa=document.getElementById('setTa').value.trim()||DEF.shopTa;
-  settings.shopEn=document.getElementById('setEn').value.trim()||DEF.shopEn;
-  settings.address=document.getElementById('setAddr').value.trim();
-  settings.phone=document.getElementById('setPh').value.trim();
-  settings.upi=document.getElementById('setUpi').value.trim()||DEF.upi;
-  settings.nextBillNo=parseInt(document.getElementById('setBillNo').value)||1001;
-  saveAll();loadSetUI();updateTotals();toast('சேமிக்கப்பட்டது!');
-}
-
-function clearCust(){document.getElementById('custName').value='';document.getElementById('custPhone').value='';document.getElementById('custSugBox').style.display='none';}
-function renderCustSug(){
-  const qn=document.getElementById('custName').value.trim().toLowerCase(),qp=document.getElementById('custPhone').value.trim().toLowerCase();
-  const box=document.getElementById('custSugBox');
-  if((!qn&&!qp)||!customers.length){box.style.display='none';return;}
-  const hits=customers.filter(c=>(qn&&c.name.toLowerCase().includes(qn))||(qp&&(c.phone||'').toLowerCase().includes(qp))).slice(0,8);
-  if(!hits.length){box.style.display='none';return;}
-  box.innerHTML=hits.map(c=>`<div class="srow" onclick="selCust('${c.id}')"><div><b>${esc(c.name)}</b>${c.note?` <small>(${esc(c.note)})</small>`:''}</div><span class="pill">${esc(c.phone||'-')}</span></div>`).join('');
-  box.style.display='block';
-}
-function selCust(id){const c=customers.find(x=>x.id===id);if(!c)return;document.getElementById('custName').value=c.name;document.getElementById('custPhone').value=c.phone||'';document.getElementById('custSugBox').style.display='none';}
-function upsertCust(name,phone){
-  const cn=(name||'').trim(),cp=(phone||'').trim();
-  if((!cn||cn==='Walk-in Customer')&&!cp)return;
-  let ex=cp?customers.find(c=>(c.phone||'').replace(/\D/g,'')===cp.replace(/\D/g,'')):null;
-  if(!ex&&cn)ex=customers.find(c=>c.name.toLowerCase()===cn.toLowerCase()&&!c.phone);
-  if(ex){if(cn&&cn!=='Walk-in Customer')ex.name=cn;if(cp)ex.phone=cp;}
-  else customers.unshift({id:'CU'+Date.now(),name:cn||cp,phone:cp,note:''});
-}
-function openCustModal(id=null){
-  document.getElementById('editCuId').value=id||'';
-  if(id){const c=customers.find(x=>x.id===id);document.getElementById('cmTit').textContent='வாடிக்கையாளர் திருத்த';document.getElementById('cmName').value=c.name;document.getElementById('cmPhone').value=c.phone||'';document.getElementById('cmNote').value=c.note||'';}
-  else{document.getElementById('cmTit').textContent='புதிய வாடிக்கையாளர்';document.getElementById('cmName').value='';document.getElementById('cmPhone').value='';document.getElementById('cmNote').value='';}
-  document.getElementById('custModal').classList.add('open');
-}
-function saveCustModal(){
-  const id=document.getElementById('editCuId').value,name=document.getElementById('cmName').value.trim(),phone=document.getElementById('cmPhone').value.trim(),note=document.getElementById('cmNote').value.trim();
-  if(!name&&!phone){alert('பெயர் அல்லது போன் எண் உள்ளிடவும்');return;}
-  if(id){const i=customers.findIndex(x=>x.id===id);customers[i]={...customers[i],name:name||phone,phone,note};}
-  else customers.unshift({id:'CU'+Date.now(),name:name||phone,phone,note});
-  saveAll();cm('custModal');renderCusts();toast('சேமிக்கப்பட்டது!');
-}
-function delCust(id){if(!confirm('நீக்கவா?'))return;customers=customers.filter(c=>c.id!==id);saveAll();renderCusts();}
-function billCust(id){selCust(id);switchTab('bill');toast('பில்லில் சேர்க்கப்பட்டது!');}
-function renderCusts(){
-  const q=(document.getElementById('custSearch').value||'').toLowerCase();
-  const f=customers.filter(c=>c.name.toLowerCase().includes(q)||(c.phone||'').toLowerCase().includes(q)||(c.note||'').toLowerCase().includes(q));
-  const box=document.getElementById('custListBox');
-  if(!f.length){box.innerHTML='<div class="card" style="text-align:center;color:var(--m)">வாடிக்கையாளர்கள் இல்லை</div>';return;}
-  box.innerHTML=f.map(c=>{
-    const cb=bills.filter(b=>(c.phone&&b.custPhone&&b.custPhone.replace(/\D/g,'')===c.phone.replace(/\D/g,''))||(b.custName&&b.custName.toLowerCase()===c.name.toLowerCase()));
-    const sp=cb.reduce((s,b)=>s+b.total,0);
-    return `<div class="card btw"><div><strong>${esc(c.name)}</strong><div style="font-size:12px;color:var(--m)">📞 ${esc(c.phone||'-')} ${c.note?'• '+esc(c.note):''}</div><div style="font-size:11px;color:var(--p)">பில்கள்: ${cb.length} • ₹${sp.toFixed(0)}</div></div><div class="row"><button class="btn bsm bo" onclick="billCust('${c.id}')">🧾</button><button class="btn bsm bg" onclick="openCustModal('${c.id}')">✏️</button><button class="btn bsm bd" onclick="delCust('${c.id}')">🗑️</button></div></div>`;
-  }).join('');
-}
-
-function openBookModal(id=null,pre=''){
-  document.getElementById('editBkId').value=id||'';
-  if(id){const b=books.find(x=>x.id===id);document.getElementById('bkTit').textContent='புத்தகம் திருத்த';document.getElementById('bkIsbn').value=b.isbn||'';document.getElementById('bkName').value=b.name;document.getElementById('bkPrice').value=b.price;document.getElementById('bkStock').value=b.stock??0;}
-  else{document.getElementById('bkTit').textContent='புதிய புத்தகம்';document.getElementById('bkIsbn').value=pre;document.getElementById('bkName').value='';document.getElementById('bkPrice').value='';document.getElementById('bkStock').value=10;}
-  document.getElementById('bookModal').classList.add('open');
-}
-function saveBook(){
-  const id=document.getElementById('editBkId').value,isbn=document.getElementById('bkIsbn').value.trim(),name=document.getElementById('bkName').value.trim(),price=parseFloat(document.getElementById('bkPrice').value),stock=parseInt(document.getElementById('bkStock').value)||0;
-  if(!name||isNaN(price)||price<0){alert('பெயர் & விலை உள்ளிடவும்');return;}
-  let sb;
-  if(id){const i=books.findIndex(x=>x.id===id);books[i]={...books[i],isbn,name,price,stock};sb=books[i];}
-  else{sb={id:'B'+Date.now(),isbn,name,price,stock};books.unshift(sb);}
-  saveAll();cm('bookModal');renderInv();toast('புத்தகம் சேமிக்கப்பட்டது!');
-  if(pendNew){pendNew=false;addToCart(sb);}
-}
-function delBook(id){if(!confirm('நீக்கவா?'))return;books=books.filter(b=>b.id!==id);saveAll();renderInv();}
-function renderInv(){
-  const q=(document.getElementById('invSearch').value||'').toLowerCase();
-  const f=books.filter(b=>b.name.toLowerCase().includes(q)||(b.isbn||'').toLowerCase().includes(q));
-  const box=document.getElementById('invList');
-  if(!f.length){box.innerHTML='<div class="card" style="text-align:center;color:var(--m)">புத்தகங்கள் இல்லை</div>';return;}
-  box.innerHTML=f.map(b=>`<div class="card btw"><div><strong>${esc(b.name)}</strong><div style="font-size:12px;color:var(--m)">ISBN: ${esc(b.isbn||'-')} | Stock: ${b.stock??0}</div></div><div style="text-align:right"><div style="font-weight:800;color:var(--p)">₹${b.price}</div><div class="row" style="margin-top:4px"><button class="btn bsm bg" onclick="openBookModal('${b.id}')">✏️</button><button class="btn bsm bd" onclick="delBook('${b.id}')">🗑️</button></div></div></div>`).join('');
-}
-
-async function openScanner(t){
-  scTarget=t;scLock=false;document.getElementById('manIsbn').value='';document.getElementById('scannerModal').classList.add('open');
-  try{
-    qrInst=new Html5Qrcode("reader",{experimentalFeatures:{useBarCodeDetectorIfSupported:true}});
-    await qrInst.start({facingMode:"environment"},{fps:12,qrbox:{width:270,height:130}},txt=>{if(scLock)return;scLock=true;beep();handleCode(txt.trim());});
-  }catch(e){toast('கேமரா அனுமதி தேவை!');}
-}
-async function closeScanner(){cm('scannerModal');if(qrInst){try{await qrInst.stop();qrInst.clear();}catch(e){}qrInst=null;}}
-function subManIsbn(){const c=document.getElementById('manIsbn').value.trim();if(c)handleCode(c);}
-async function handleCode(code){
-  await closeScanner();
-  if(scTarget==='bookForm'){document.getElementById('bkIsbn').value=code;toast('ISBN: '+code);return;}
-  const f=books.find(b=>b.isbn===code);
-  if(f){addToCart(f);toast('சேர்க்கப்பட்டது: '+f.name);}
-  else if(confirm(`ISBN "${code}" பட்டியலில் இல்லை. புதிய புத்தகமாகச் சேர்க்கவா?`)){pendNew=true;openBookModal(null,code);}
-}
-
-function renderBillSearch(){
-  const q=document.getElementById('billSearchInput').value.trim().toLowerCase(),box=document.getElementById('billSearchResults');
-  if(!q){box.style.display='none';return;}
-  const h=books.filter(b=>b.name.toLowerCase().includes(q)||(b.isbn||'').toLowerCase().includes(q)).slice(0,12);
-  box.innerHTML=h.length?h.map(b=>`<div class="srow" onclick="selBk('${b.id}')"><div><b>${esc(b.name)}</b><br><small>${esc(b.isbn||'')}</small></div><strong style="color:var(--p)">₹${b.price}</strong></div>`).join(''):'<div class="srow" style="color:var(--m)">புத்தகம் இல்லை</div>';
-  box.style.display='block';
-}
-function selBk(id){const b=books.find(x=>x.id===id);if(b)addToCart(b);document.getElementById('billSearchInput').value='';document.getElementById('billSearchResults').style.display='none';}
-function openCustomItem(){document.getElementById('ciName').value='புத்தகம்';document.getElementById('ciPrice').value='';document.getElementById('customItemModal').classList.add('open');}
-function addCustomItem(){const n=document.getElementById('ciName').value.trim()||'புத்தகம்',p=parseFloat(document.getElementById('ciPrice').value);if(isNaN(p)||p<=0){alert('விலை உள்ளிடவும்');return;}addToCart({id:'C'+Date.now(),name:n,price:p,isCustom:true});cm('customItemModal');}
-function addToCart(b){const e=cart.find(c=>c.id===b.id);if(e)e.qty++;else cart.push({id:b.id,name:b.name,price:b.price,qty:1,isCustom:!!b.isCustom});renderCart();}
-function chQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart();}
-function clearCart(){if(cart.length&&!confirm('பில்லை அழிக்கவா?'))return;cart=[];document.getElementById('discVal').value=0;clearCust();renderCart();}
-
-function renderCart(){
-  document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0);
-  const l=document.getElementById('cartList'),ca=document.getElementById('billCalcArea');
-  if(!cart.length){l.innerHTML='<p style="color:var(--m);text-align:center;font-size:13px">புத்தகங்களை Scan செய்யவும் அல்லது தேடிச் சேர்க்கவும்</p>';ca.style.display='none';return;}
-  ca.style.display='block';
-  l.innerHTML=cart.map((it,i)=>`<div class="ci btw"><div style="flex:1;padding-right:8px"><strong>${esc(it.name)}</strong><div style="font-size:12px;color:var(--m)">₹${it.price} × ${it.qty} = <b>₹${(it.price*it.qty).toFixed(2)}</b></div></div><div class="qb"><button class="qbtn" onclick="chQty(${i},-1)">-</button><span style="min-width:20px;text-align:center;font-weight:700">${it.qty}</span><button class="qbtn" onclick="chQty(${i},1)">+</button></div></div>`).join('');
-  updateTotals();
-}
-function getTots(){
-  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0),dv=parseFloat(document.getElementById('discVal').value)||0,dt=document.getElementById('discType').value;
-  let disc=dt==='pct'?(sub*dv/100):dv;disc=Math.max(0,Math.min(sub,disc));
-  return{sub,disc,tot:Math.max(0,sub-disc)};
-}
-function upiUri(amt,bno){return `upi://pay?pa=${encodeURIComponent(settings.upi)}&pn=${encodeURIComponent(settings.shopEn)}&am=${amt.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Bill #'+bno)}`;}
-function updateTotals(){const{sub,disc,tot}=getTots();document.getElementById('lblSub').textContent='₹'+sub.toFixed(2);document.getElementById('lblDisc').textContent='- ₹'+disc.toFixed(2);document.getElementById('lblTot').textContent='₹'+tot.toFixed(2);toggleUpi(tot);}
-function toggleUpi(t){
-  const m=document.getElementById('payMode').value,bx=document.getElementById('upiLiveCard');
-  if(m!=='UPI'||!cart.length){bx.style.display='none';return;}
-  const amt=t??getTots().tot;bx.style.display='block';
-  document.getElementById('qrAmt').textContent='₹'+amt.toFixed(2);document.getElementById('upiIdTxt').textContent=settings.upi;
-  const p=document.getElementById('upiQrPreview');p.innerHTML='';
-  new QRCode(p,{text:upiUri(amt,settings.nextBillNo),width:165,height:165,correctLevel:QRCode.CorrectLevel.M});
-}
-
-async function completeBill(){
-  if(!cart.length)return;
-  const{sub,disc,tot}=getTots(),bno=settings.nextBillNo;settings.nextBillNo++;
-  cart.forEach(it=>{if(!it.isCustom){const b=books.find(x=>x.id===it.id);if(b&&typeof b.stock==='number')b.stock=Math.max(0,b.stock-it.qty);}});
-  const rn=document.getElementById('custName').value.trim(),rp=document.getElementById('custPhone').value.trim();
-  upsertCust(rn,rp);
-  const bill={billNo:bno,dateIso:new Date().toISOString(),custName:rn||'Walk-in Customer',custPhone:rp,payMode:document.getElementById('payMode').value,items:JSON.parse(JSON.stringify(cart)),subtotal:sub,discount:disc,total:tot};
-  bills.unshift(bill);saveAll();
-  cart=[];document.getElementById('discVal').value=0;clearCust();renderCart();
-  await makePdf(bill);document.getElementById('billDoneModal').classList.add('open');
-}
-
-function wrap(ctx,txt,mw){
-  const ws=txt.split(' '),ls=[];let cur='';
-  for(const w of ws){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>mw&&cur){ls.push(cur);cur=w;}else cur=t;}
-  if(cur)ls.push(cur);return ls.length?ls:[''];
-}
-
-async function makePdf(bill){
-  curBill=bill;
-  const qd=document.getElementById('pdfQrHidden');qd.innerHTML='';
-  new QRCode(qd,{text:upiUri(bill.total,bill.billNo),width:220,height:220,correctLevel:QRCode.CorrectLevel.M});
-  const cv=document.getElementById('pdfCanvas'),ctx=cv.getContext('2d'),W=760;
-  ctx.font='21px system-ui,"Noto Sans Tamil",sans-serif';
-  const rows=bill.items.map(it=>{const ls=wrap(ctx,it.name,340);return{it,ls,h:Math.max(38,ls.length*27+12)};});
-  const ih=rows.reduce((s,r)=>s+r.h,0),H=335+ih+300;
-  cv.width=W;cv.height=H;
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#1e3a8a';ctx.fillRect(0,0,W,130);
-  ctx.fillStyle='#fff';ctx.textAlign='center';
-  ctx.font='bold 30px system-ui,"Noto Sans Tamil",sans-serif';ctx.fillText(settings.shopTa,W/2,52);
-  ctx.font='18px system-ui,"Noto Sans Tamil",sans-serif';
-  const sub=[settings.address,settings.phone?'Ph: '+settings.phone:''].filter(Boolean).join('  |  ');
-  if(sub)ctx.fillText(sub,W/2,86);
-  ctx.font='bold 16px system-ui,sans-serif';ctx.fillText('CASH BILL / ESTIMATE (Non-GST)',W/2,114);
-
-  ctx.fillStyle='#0f172a';ctx.textAlign='left';ctx.font='bold 20px system-ui,sans-serif';ctx.fillText('Bill No: #'+bill.billNo,32,166);
-  ctx.font='18px system-ui,"Noto Sans Tamil",sans-serif';ctx.fillText('Customer: '+bill.custName,32,196);
-  if(bill.custPhone){ctx.fillStyle='#334155';ctx.fillText('Phone: '+bill.custPhone,32,224);}
-  ctx.fillStyle='#0f172a';ctx.textAlign='right';
-  const dt=new Date(bill.dateIso);
-  ctx.fillText(dt.toLocaleDateString('en-IN')+' '+dt.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),W-32,166);
-  ctx.fillText('Pay Mode: '+bill.payMode,W-32,196);
-
-  let y=bill.custPhone?248:226;
-  ctx.fillStyle='#e2e8f0';ctx.fillRect(28,y,W-56,42);
-  ctx.fillStyle='#0f172a';ctx.font='bold 18px system-ui,"Noto Sans Tamil",sans-serif';ctx.textAlign='left';
-  ctx.fillText('No',40,y+27);ctx.fillText('Book Name / புத்தகம்',90,y+27);
-  ctx.textAlign='right';ctx.fillText('Qty',500,y+27);ctx.fillText('Rate',600,y+27);ctx.fillText('Total',W-40,y+27);
-  y+=52;
-  rows.forEach((r,idx)=>{
-    ctx.fillStyle='#0f172a';ctx.font='20px system-ui,"Noto Sans Tamil",sans-serif';ctx.textAlign='left';
-    ctx.fillText(String(idx+1),40,y+22);r.ls.forEach((ln,li)=>ctx.fillText(ln,90,y+22+li*26));
-    ctx.textAlign='right';ctx.fillText(String(r.it.qty),500,y+22);ctx.fillText(r.it.price.toFixed(0),600,y+22);ctx.fillText((r.it.price*r.it.qty).toFixed(2),W-40,y+22);
-    y+=r.h;ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(28,y-6);ctx.lineTo(W-28,y-6);ctx.stroke();
-  });
-
-  y+=18;
-  const qc=qd.querySelector('canvas');if(qc)ctx.drawImage(qc,34,y,165,165);
-  ctx.textAlign='left';ctx.fillStyle='#1e3a8a';ctx.font='bold 16px system-ui,sans-serif';ctx.fillText('Scan & Pay via UPI',34,y+188);
-  ctx.fillStyle='#475569';ctx.font='14px system-ui,sans-serif';ctx.fillText(settings.upi,34,y+210);
-
-  ctx.textAlign='right';ctx.fillStyle='#0f172a';ctx.font='20px system-ui,sans-serif';
-  ctx.fillText('Subtotal: ₹'+bill.subtotal.toFixed(2),W-36,y+30);
-  if(bill.discount>0)ctx.fillText('Discount: - ₹'+bill.discount.toFixed(2),W-36,y+64);
-  ctx.fillStyle='#1e3a8a';ctx.font='bold 30px system-ui,sans-serif';ctx.fillText('Total: ₹'+bill.total.toFixed(2),W-36,y+115);
-  ctx.fillStyle='#059669';ctx.font='bold 20px system-ui,"Noto Sans Tamil",sans-serif';ctx.textAlign='center';
-  ctx.fillText('நன்றி! மீண்டும் வருக!  |  Thank You!',W/2,H-30);
-
-  const img=cv.toDataURL('image/png');document.getElementById('billPrevImg').src=img;
-  const{jsPDF}=window.jspdf,pw=148,ph=Math.max(140,(H*pw)/W),doc=new jsPDF({orientation:'p',unit:'mm',format:[pw,ph]});
-  doc.addImage(img,'PNG',0,0,pw,ph);curPdf=doc.output('blob');
-}
-
-async function sharePdf(){
-  if(!curPdf||!curBill)return;
-  const f=new File([curPdf],`AaraBooks_Bill_${curBill.billNo}.pdf`,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){
-    try{await navigator.share({files:[f],title:`${settings.shopEn} #${curBill.billNo}`,text:`${settings.shopTa} பில் #${curBill.billNo} - ₹${curBill.total.toFixed(2)}`});return;}
-    catch(e){if(e.name==='AbortError')return;}
-  }
-  dlPdf();toast('PDF Download ஆனது — WhatsApp-ல் அனுப்பவும்!');
-}
-function dlPdf(){
-  if(!curPdf||!curBill)return;
-  const u=URL.createObjectURL(curPdf),a=document.createElement('a');
-  a.href=u;a.download=`AaraBooks_Bill_${curBill.billNo}.pdf`;a.click();
-  setTimeout(()=>URL.revokeObjectURL(u),2000);
-}
-function shareWaText(){
-  if(!curBill)return;const b=curBill;
-  const txt=[`*${settings.shopTa}*`,`Bill No: #${b.billNo}`,`Customer: ${b.custName}${b.custPhone?' ('+b.custPhone+')':''}`,...b.items.map(i=>`• ${i.name} x${i.qty} = ₹${(i.price*i.qty).toFixed(2)}`),b.discount>0?`Discount: -₹${b.discount.toFixed(2)}`:'',`*Total: ₹${b.total.toFixed(2)}*`,`UPI: ${settings.upi}`,'நன்றி! மீண்டும் வருக!'].filter(Boolean).join('\n');
-  const ph=(b.custPhone||'').replace(/\D/g,'');
-  window.open(ph.length>=10?`https://wa.me/${ph.length===10?'91'+ph:ph}?text=${encodeURIComponent(txt)}`:`https://wa.me/?text=${encodeURIComponent(txt)}`,'_blank');
-}
-
-function renderHist(){
-  const td=new Date().toLocaleDateString('en-IN'),tb=bills.filter(b=>new Date(b.dateIso).toLocaleDateString('en-IN')===td);
-  document.getElementById('stSales').textContent='₹'+tb.reduce((s,b)=>s+b.total,0).toFixed(0);
-  document.getElementById('stCnt').textContent=tb.length;
-  const q=(document.getElementById('histSearch').value||'').toLowerCase();
-  const l=bills.filter(b=>String(b.billNo).includes(q)||(b.custName||'').toLowerCase().includes(q)||(b.custPhone||'').toLowerCase().includes(q));
-  const el=document.getElementById('histList');
-  if(!l.length){el.innerHTML='<div class="card" style="text-align:center;color:var(--m)">பில்கள் இல்லை</div>';return;}
-  el.innerHTML=l.slice(0,60).map(b=>`<div class="card btw"><div><strong>#${b.billNo} — ${esc(b.custName)}</strong><div style="font-size:12px;color:var(--m)">${b.custPhone?'📞 '+esc(b.custPhone)+' • ':''}${new Date(b.dateIso).toLocaleString('en-IN')} • <span class="pill">${b.payMode}</span></div></div><div style="text-align:right"><div style="font-weight:800;color:var(--p)">₹${b.total.toFixed(2)}</div><button class="btn bsm bo" style="margin-top:4px" onclick="reopenBill(${b.billNo})">📄 PDF</button></div></div>`).join('');
-}
-async function reopenBill(bno){const b=bills.find(x=>x.billNo===bno);if(!b)return;await makePdf(b);document.getElementById('billDoneModal').classList.add('open');}
-
-function exportBackup(){
-  const u=URL.createObjectURL(new Blob([JSON.stringify({settings,books,customers,bills},null,2)],{type:'application/json'})),a=document.createElement('a');
-  a.href=u;a.download=`AaraBooks_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();
-  setTimeout(()=>URL.revokeObjectURL(u),2000);
-}
-function importBackup(e){
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=()=>{try{const d=JSON.parse(r.result);if(d.settings)settings=d.settings;if(Array.isArray(d.books))books=d.books;if(Array.isArray(d.customers))customers=d.customers;if(Array.isArray(d.bills))bills=d.bills;saveAll();loadSetUI();renderInv();renderCusts();renderHist();toast('Restore ஆனது!');}catch(err){alert('தவறான கோப்பு!');}};
-  r.readAsText(f);
-}
-loadSetUI();
-</script>
-</body>
-</html>
+let books=JSON.parse(localStorage.getIte
